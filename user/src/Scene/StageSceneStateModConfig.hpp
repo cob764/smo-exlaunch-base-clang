@@ -67,12 +67,13 @@ private:
 // add menu options here:
     enum MainMenuOption
     {
-        MAIN_SONG_SELECT = 0, MAIN_PLAY_SONG = 1, MAIN_INFO = 2, MAIN_DEATH_BGM = 3
+        MAIN_SONG_SELECT = 0, MAIN_PLAY_SONG = 1, MAIN_INFO = 2, MAIN_DEATH_BGM = 3, MAIN_DEATH_ON_CMD = 4, MAIN_MOON_JUMP = 5, MAIN_MOON_JUMP_INFO = 6
     };
-    static constexpr int mMainMenuOptionCount = 4; //change this to the number of options you add to the menu
+    static constexpr int mMainMenuOptionCount = 7; //change this to the number of options you add to the menu
 
     s32 mCurrentSongIndex = 0;
     s32 mInfoPage = 0;
+    s32 mMoonJumpPage = 0;
     void refreshRows();
     bool isBgmPlayerAvailable() const;
 

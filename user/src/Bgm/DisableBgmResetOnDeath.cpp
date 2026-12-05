@@ -21,7 +21,7 @@ HOOK_DEFINE_TRAMPOLINE(StopAllBgmHook) {
             Orig(k, fade);
             return;
         }
-        mallow::log::logLine("[BGM2] al::stopAllBgm fade=%d (inMiss=%d)", fade, ca::gInMiss);
+        //mallow::log::logLine("[BGM2] al::stopAllBgm fade=%d (inMiss=%d)", fade, ca::gInMiss);
         // Only keep the music alive when a collect-BGM song is playing; normal stage music
         // still fades out on death like in the vanilla game.
         if (ca::gInMiss && ca::gCollectActive) {
@@ -34,21 +34,21 @@ HOOK_DEFINE_TRAMPOLINE(StopAllBgmHook) {
  
 HOOK_DEFINE_TRAMPOLINE(StopBgmNameHook) {
     static void Callback(const al::IUseAudioKeeper* k, const char* name, int fade) {
-        mallow::log::logLine("[BGM2] al::stopBgm name=%s fade=%d", name ? name : "(null)", fade);
+        //mallow::log::logLine("[BGM2] al::stopBgm name=%s fade=%d", name ? name : "(null)", fade);
         Orig(k, name, fade);
     }
 };
  
 HOOK_DEFINE_TRAMPOLINE(StartBgmNameHook) {
     static void Callback(const al::IUseAudioKeeper* k, const char* name, int a, int b) {
-        mallow::log::logLine("[BGM2] al::startBgm name=%s %d %d", name ? name : "(null)", a, b);
+        //mallow::log::logLine("[BGM2] al::startBgm name=%s %d %d", name ? name : "(null)", a, b);
         Orig(k, name, a, b);
     }
 };
  
 HOOK_DEFINE_TRAMPOLINE(StartStageBgmHook) {
     static void Callback(StageScene* scene) {
-        mallow::log::logLine("[BGM2] StageScene::exeStartStageBgm");
+        //mallow::log::logLine("[BGM2] StageScene::exeStartStageBgm");
         Orig(scene);
     }
 };
@@ -102,7 +102,7 @@ HOOK_DEFINE_TRAMPOLINE(PlayerStopHook) {
             Orig(player, fade);
             return;
         }
-        mallow::log::logLine("[BGM] CollectBgmPlayer::stop fade=%d (inMiss=%d)", fade, sInMiss);
+        //mallow::log::logLine("[BGM] CollectBgmPlayer::stop fade=%d (inMiss=%d)", fade, sInMiss);
         if (sInMiss) {
             ca::gStaleCollectBgm = true;
             return;  // swallow the stop during death
@@ -120,7 +120,7 @@ HOOK_DEFINE_TRAMPOLINE(PlayerStartHook) {
             Orig(player, name, situation);
             return;
         }
-        mallow::log::logLine("[BGM] CollectBgmPlayer::start name=%s", name ? name : "(null)");
+        //mallow::log::logLine("[BGM] CollectBgmPlayer::start name=%s", name ? name : "(null)");
         ca::gCollectActive = true;
         ca::gStaleCollectBgm = false;
         Orig(player, name, situation);
@@ -136,7 +136,7 @@ HOOK_DEFINE_TRAMPOLINE(SelectPlayingHook) {
             return;
         }
         if (ca::gStaleCollectBgm) {
-            mallow::log::logLine("[BGM] skipping setSelectedIdxPlayingBgm (stale)");
+            //mallow::log::logLine("[BGM] skipping setSelectedIdxPlayingBgm (stale)");
             return;
         }
         Orig(state);
@@ -151,7 +151,7 @@ HOOK_DEFINE_TRAMPOLINE(RsStopSceneHook) {
             Orig(scene, fade);
             return;
         }
-        mallow::log::logLine("[BGM] rs::stopCollectBgm(Scene) fade=%d (inMiss=%d)", fade, sInMiss);
+        //mallow::log::logLine("[BGM] rs::stopCollectBgm(Scene) fade=%d (inMiss=%d)", fade, sInMiss);
         if (sInMiss) {
             ca::gStaleCollectBgm = true;
             return;
@@ -166,7 +166,7 @@ HOOK_DEFINE_TRAMPOLINE(RsStopActorHook) {
             Orig(actor, fade);
             return;
         }
-        mallow::log::logLine("[BGM] rs::stopCollectBgm(LiveActor) fade=%d (inMiss=%d)", fade, sInMiss);
+        //mallow::log::logLine("[BGM] rs::stopCollectBgm(LiveActor) fade=%d (inMiss=%d)", fade, sInMiss);
         if (sInMiss)
             return;
         Orig(actor, fade);

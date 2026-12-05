@@ -22,6 +22,7 @@ target_sources(subsdk9 PRIVATE
 	src/Scene/PauseMenuHooks.cpp
 	src/Scene/StageSceneStateModConfig.cpp
 	src/Scene/StageSceneStatePauseMenu.cpp
+        src/DebugOptions.cpp
 )
 
 target_include_directories(subsdk9 BEFORE PUBLIC src

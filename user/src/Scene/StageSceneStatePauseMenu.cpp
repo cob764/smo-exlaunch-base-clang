@@ -17,7 +17,7 @@ void StageSceneStatePauseMenu::exeModConfig(void) {
     al::updateKitListPost(mHost);
 
     if (al::updateNerveState(this)) {
-        if (mStateOption->isChangeLanguage() || mStateOption->mIsLoadData) {
+        if (mStateOption->isChangeLanguage() || mStateOption->isLoadData()) {
             kill();
         } else {
             mSelectParts->appearWait();

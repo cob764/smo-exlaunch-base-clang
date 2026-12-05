@@ -22,10 +22,15 @@
 #include "ModText.h"  // user/src/Scene/ModText.h (same folder as this file)
 
 bool deathbgmtrigger = true;  // global variable to trigger death BGM in the mod config menu
+bool deathoncmdtrigger = false;  // global variable to trigger death on command in the mod config menu
+bool moonjumptrigger = false;  // global variable to trigger moon jump in the mod config menu
+s32 kMoonJumpValues = 2;
 
 namespace {
 const char* kBgmDbArchive = "SoundData/BgmDataBase";  // checked with al::isExistArchive
 const s32 kInfoPages = 3;
+const s32 kMoonJumpPages = 3;
+
 
 struct U16Buf {
     char16 data[96];
@@ -184,10 +189,51 @@ void StageSceneStateModConfig::refreshRows() {
         b.add(ca::modText(ms, "InfoDeathBgm", u"Death BGM Trigger"));
         b.add(u": ");
         if (deathbgmtrigger == true)
-            b.add(ca::modText(ms, "InfoDeathBgmOn", u"On"));
+            b.add(ca::modText(ms, "On", u"On"));
         else
-            b.add(ca::modText(ms, "InfoDeathBgmOff", u"Off"));
+            b.add(ca::modText(ms, "Off", u"Off"));
         setRow(MAIN_DEATH_BGM, b.data);
+    }
+    {
+        U16Buf b;
+        b.add(ca::modText(ms, "InfoDeathOnCmd", u"Death on Command"));
+        b.add(u": ");
+        if (deathoncmdtrigger == true)
+            b.add(ca::modText(ms, "On", u"On"));
+        else
+            b.add(ca::modText(ms, "Off", u"Off"));
+        setRow(MAIN_DEATH_ON_CMD, b.data);
+    }
+    {
+        U16Buf b;
+        b.add(ca::modText(ms, "MoonJump", u"Moon Jump"));
+        b.add(u": ");
+        if (moonjumptrigger == true)
+            b.add(ca::modText(ms, "On", u"On"));
+        else
+            b.add(ca::modText(ms, "Off", u"Off"));
+        setRow(MAIN_MOON_JUMP, b.data);
+    }
+        {
+        U16Buf b;
+        b.add(ca::modText(ms, "MoonJumpInfo", u"NULL"));
+        b.add(u": < ");
+        switch (kMoonJumpValues) {
+        case 0:
+            b.add(ca::modText(ms, "Moon50", u"Low"));
+
+            break;
+        case 1:
+            b.add(ca::modText(ms, "Moon100", u"Medium"));
+
+            break;
+        default:
+            b.add(ca::modText(ms, "Moon200", u"High"));
+
+            break;
+        }
+        b.add(u" >");
+        setRow(MAIN_MOON_JUMP_INFO, b.data);
     }
 }
 
@@ -220,7 +266,7 @@ void StageSceneStateModConfig::exeMainMenu() {
                 activateInput();
             }
         }
-            
+        break;
         case MAIN_PLAY_SONG:
         {
             if (!isBgmPlayerAvailable()) {
@@ -234,13 +280,25 @@ void StageSceneStateModConfig::exeMainMenu() {
                     player->start(e.field_0, e.field_1);
                 }
                 activateInput();
-            }
+            }            
         }
+        break;
         case MAIN_INFO:
             activateInput();
             break;
         case MAIN_DEATH_BGM:
             deathbgmtrigger = !deathbgmtrigger;
+            activateInput();
+            break;
+        case MAIN_DEATH_ON_CMD:
+            deathoncmdtrigger = !deathoncmdtrigger;
+            activateInput();
+            break;
+        case MAIN_MOON_JUMP:
+            moonjumptrigger = !moonjumptrigger;
+            activateInput();
+            break;
+        case MAIN_MOON_JUMP_INFO:
             activateInput();
             break;
         }
@@ -267,6 +325,7 @@ void StageSceneStateModConfig::handleMenuInput() {
     }
 
     int dir = mInput->isTriggerUiRight() ? 1 : (mInput->isTriggerUiLeft() ? -1 : 0);
+    int moonjumpdir = mInput->isTriggerUiRight() ? 1 : (mInput->isTriggerUiLeft() ? -1 : 0);
     if (dir != 0) {
         switch (mCurrentList->mCurSelected) {
         case MAIN_SONG_SELECT:
@@ -278,7 +337,11 @@ void StageSceneStateModConfig::handleMenuInput() {
         case MAIN_INFO:
             mInfoPage = (mInfoPage + dir + kInfoPages) % kInfoPages;
             break;
+        case MAIN_MOON_JUMP_INFO:
+            kMoonJumpValues = (kMoonJumpValues + dir + kMoonJumpPages) % kMoonJumpPages;
+            break;
         }
+        mallow::log::logLine("MoonJumpValues=%d", kMoonJumpValues);
     }
 
     if (rs::isTriggerUiDecide(mHost))
